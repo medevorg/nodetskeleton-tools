@@ -7,6 +7,24 @@ OpenAPI-tsk tool is one part of the `NodeTskeleton` template project to install,
 <a href="https://github.com/medevorg/nodetskeleton" target="_blank" >Go to NodeTskeleton</a>
 
 
+## Requirements
+
+- `openapi-tsk` 2.x requires `zod` version 4 (`^4.0.0`) as a peer dependency. For `zod` version 3 use `openapi-tsk` 1.x.
+
+## Migrating from 1.x
+
+Version 2.0.0 supports zod 4 only and fixes the generated OpenAPI output:
+
+- String length constraints are now documented as `minLength`/`maxLength` (they were incorrectly emitted as `minimum`/`maximum`).
+- `z.number().int()` and `z.int()` are documented as `type: "integer"`.
+- `z.date()` is documented as `type: "string"` with `format: "date-time"` (it was `format: "date"`).
+- Fields with `.default()` are now documented as optional in the input, like `.optional()` and `.nullable()` ones.
+- Enums (including `z.nativeEnum`, which was previously documented as `unknown`), array `items` and string `pattern` are now emitted in component schemas.
+- Array length constraints (`.min()`, `.max()`, `.length()`) are now emitted as `minItems`/`maxItems`.
+- Numeric constraints with value `0` are no longer dropped.
+
+No changes are needed in how you call `TypeDescriber.describeZodObject` or the rest of the public API; just upgrade `zod` to version 4 in your project.
+
 ## Using OpenAPI-TSK
 
 The API documentation can already be generated automatically through a strategy in the method where the routes are configured using Open API and also using Zod objects.

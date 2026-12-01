@@ -3,6 +3,7 @@ export { ZodObject } from "zod";
 export enum PropTypeEnum {
   STRING = "string",
   NUMBER = "number",
+  INTEGER = "integer",
   BOOLEAN = "boolean",
   OBJECT = "object",
   ARRAY = "array",
@@ -36,8 +37,15 @@ export type ClassProperty = {
   required?: boolean;
   minimum?: number;
   maximum?: number;
-  items?: { type: PropTypeEnum };
-  enum?: string[];
+  exclusiveMinimum?: boolean;
+  exclusiveMaximum?: boolean;
+  minLength?: number;
+  maxLength?: number;
+  minItems?: number;
+  maxItems?: number;
+  pattern?: string;
+  items?: ClassProperty;
+  enum?: (string | number | boolean | null)[];
   $ref?: string;
 };
 

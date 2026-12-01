@@ -4,7 +4,8 @@ import {
   SecuritySchemeType,
   UrlParamDescriber,
 } from "./IApiDocGenerator";
-import { ClassProperty, PropFormatEnum, PropTypeEnum, ZodObject } from "./types";
+import { ClassProperty, PropFormatEnum, PropTypeEnum } from "./types";
+import type * as zodCore from "zod/v4/core";
 import { SecuritySchemesStore } from "./SecuritySchemesStore";
 import { MetadataClass } from "./MetadataClass";
 import { SchemasStore } from "./SchemasStore";
@@ -73,9 +74,18 @@ export class TypeDescriber<T> {
           type: props[key].type,
           nullable: props[key].nullable ?? false,
         };
-        if (props[key].format) schemaType[key].format = props[key].format;
-        if (props[key].minimum) schemaType[key].minimum = props[key].minimum;
-        if (props[key].maximum) schemaType[key].maximum = props[key].maximum;
+        if (props[key].format !== undefined) schemaType[key].format = props[key].format;
+        if (props[key].minimum !== undefined) schemaType[key].minimum = props[key].minimum;
+        if (props[key].maximum !== undefined) schemaType[key].maximum = props[key].maximum;
+        if (props[key].exclusiveMinimum !== undefined) schemaType[key].exclusiveMinimum = props[key].exclusiveMinimum;
+        if (props[key].exclusiveMaximum !== undefined) schemaType[key].exclusiveMaximum = props[key].exclusiveMaximum;
+        if (props[key].minLength !== undefined) schemaType[key].minLength = props[key].minLength;
+        if (props[key].maxLength !== undefined) schemaType[key].maxLength = props[key].maxLength;
+        if (props[key].pattern !== undefined) schemaType[key].pattern = props[key].pattern;
+        if (props[key].enum !== undefined) schemaType[key].enum = props[key].enum;
+        if (props[key].items !== undefined) schemaType[key].items = props[key].items;
+        if (props[key].minItems !== undefined) schemaType[key].minItems = props[key].minItems;
+        if (props[key].maxItems !== undefined) schemaType[key].maxItems = props[key].maxItems;
         if (props[key].required) this.schema.required?.push(key);
       } else if (props[key].$ref) {
         schemaType[key] = {
@@ -154,7 +164,7 @@ export class TypeDescriber<T> {
 
   static describeZodObject(
     name: string,
-    zodObject: ZodObject<any>,
+    zodObject: zodCore.$ZodObject,
     type: PropTypeEnum.OBJECT | PropTypeEnum.ARRAY = PropTypeEnum.OBJECT,
   ): TypeDescriber<any> {
     const openApiSchema = ZodToOpenAPI.transform(zodObject);

@@ -66,3 +66,21 @@
 - Fixed describeUrlParam forcing required=true on query, header and cookie parameters; path parameters stay required
 - Non-path parameters that omit `required` are now documented as optional
 - Removed the unused @anatine/zod-openapi dependency
+
+## [2.0.0] — 2026-11-30
+
+BREAKING CHANGES:
+
+- Requires zod 4 as a peer dependency (`^4.0.0`); zod 3 is no longer supported
+- String length constraints are now emitted as `minLength`/`maxLength` instead of `minimum`/`maximum`
+- `z.number().int()` and `z.int()` are documented as `type: "integer"`
+- `z.date()` is documented as `type: "string"` with `format: "date-time"` instead of `format: "date"`
+- Fields with `.default()` are now documented as optional in the input
+
+Fixed:
+
+- Enums (including `z.nativeEnum`, previously documented as `unknown`), array `items` and string `pattern` are now emitted in component schemas
+- Numeric constraints with value `0` are no longer dropped from component schemas
+- Numeric enums are documented with their numeric values, without TypeScript reverse mappings
+- Literals are documented with all their values, including multi-value literals
+- Array length constraints are emitted as minItems/maxItems
