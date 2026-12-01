@@ -1,4 +1,5 @@
 import {
+  ParameterIn,
   SecurityScheme,
   SecuritySchemeType,
   UrlParamDescriber,
@@ -104,11 +105,13 @@ export class TypeDescriber<T> {
   }
 
   static describeUrlParam(param: UrlParamDescriber): UrlParamDescriber {
-    if (!param.required) param.required = true;
-    if (!param.allowEmptyValue) param.allowEmptyValue = false;
-    if (!param.deprecated) param.deprecated = false;
-
-    return param;
+    // The OpenAPI Specification requires path parameters to be required; other parameters are optional by default.
+    return {
+      ...param,
+      required: param.in === ParameterIn.PATH ? true : param.required ?? false,
+      allowEmptyValue: param.allowEmptyValue ?? false,
+      deprecated: param.deprecated ?? false,
+    };
   }
 
   static describeProps<T>(

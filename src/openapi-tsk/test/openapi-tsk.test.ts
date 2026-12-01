@@ -1,6 +1,7 @@
 import { z, ZodObject } from "zod";
 import { ZodToOpenAPI } from "../src/resources/ZodToOpenAPI";
 import { TypeDescriber } from "../src/resources/TypeDescriber";
+import { ParameterIn, UrlParamDescriber } from "../src/resources/IApiDocGenerator";
 import { PropTypeEnum } from "../src/resources/types";
 
 describe("ZodToOpenAPI", () => {
@@ -229,5 +230,62 @@ describe("ZodToOpenAPI", () => {
       password: { type: "string", nullable: false },
       authId: { type: "string", nullable: false },
     });
+  });
+});
+
+describe("TypeDescriber.describeUrlParam", () => {
+  const createParam = (paramIn: ParameterIn, required?: boolean): UrlParamDescriber => {
+    const param: UrlParamDescriber = {
+      name: "limit",
+      in: paramIn,
+      description: "Limit results",
+      schema: { type: PropTypeEnum.NUMBER },
+    };
+    if (required !== undefined) param.required = required;
+
+    return param;
+  };
+
+  it("should require a path parameter when required is omitted", () => {
+    const param = TypeDescriber.describeUrlParam(createParam(ParameterIn.PATH));
+
+    expect(param.required).toBe(true);
+  });
+
+  it("should require a path parameter even when required is false", () => {
+    const param = TypeDescriber.describeUrlParam(createParam(ParameterIn.PATH, false));
+
+    expect(param.required).toBe(true);
+  });
+
+  it("should not require a query parameter when required is omitted", () => {
+    const param = TypeDescriber.describeUrlParam(createParam(ParameterIn.QUERY));
+
+    expect(param.required).toBe(false);
+  });
+
+  it("should keep an explicitly required query parameter as required", () => {
+    const param = TypeDescriber.describeUrlParam(createParam(ParameterIn.QUERY, true));
+
+    expect(param.required).toBe(true);
+  });
+
+  it("should keep an explicitly optional query parameter as optional", () => {
+    const param = TypeDescriber.describeUrlParam(createParam(ParameterIn.QUERY, false));
+
+    expect(param.required).toBe(false);
+  });
+
+  it("should not require a header parameter when required is omitted", () => {
+    const param = TypeDescriber.describeUrlParam(createParam(ParameterIn.HEADER));
+
+    expect(param.required).toBe(false);
+  });
+
+  it("should default allowEmptyValue and deprecated to false", () => {
+    const param = TypeDescriber.describeUrlParam(createParam(ParameterIn.QUERY));
+
+    expect(param.allowEmptyValue).toBe(false);
+    expect(param.deprecated).toBe(false);
   });
 });

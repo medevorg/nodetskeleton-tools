@@ -60,3 +60,9 @@
 ## [1.1.10] — 2026-05-24
 
 - Origin was changed to an organization medevorg
+
+## [1.1.11] — 2026-11-30
+
+- Fixed describeUrlParam forcing required=true on query, header and cookie parameters; path parameters stay required
+- Non-path parameters that omit `required` are now documented as optional
+- Removed the unused @anatine/zod-openapi dependency

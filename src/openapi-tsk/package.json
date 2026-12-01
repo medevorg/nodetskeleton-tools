@@ -1,6 +1,6 @@
 {
   "name": "openapi-tsk",
-  "version": "1.1.10",
+  "version": "1.1.11",
   "description": "openapi tool to use with NodeTskeleton template project",
   "repository": {
     "type": "git",
@@ -36,15 +36,9 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@anatine/zod-openapi": "^2.2.8",
     "reflect-metadata": "^0.2.2"
   },
   "peerDependencies": {
     "zod": "^3.25.76"
-  },
-  "overrides": {
-    "@anatine/zod-openapi": {
-      "zod": "$zod"
-    }
   }
 }

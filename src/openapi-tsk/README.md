@@ -274,6 +274,8 @@ apiDoc: {
 },
 ```
 
+For URL parameters, `required` is always `true` for path parameters, as required by OpenAPI; query, header, and cookie parameters are optional (`required: false`) unless explicitly configured otherwise.
+
 To get an overall idea, here an example:
 
 ```ts
@@ -375,7 +377,7 @@ When you have already registered (described) a model, it is not necessary to des
           name: "userId",
           in: ParameterIn.PATH,
           description: "User identifier",
-          scheme: {
+          schema: {
             type: PropTypeEnum.STRING,
           },
         }),
@@ -898,7 +900,7 @@ apiDocGenerator.createRouteDoc({
         name: "maskedUid",
         in: ParameterIn.PATH,
         description: "User maskedUid",
-        scheme: {
+        schema: {
           type: PropTypeEnum.STRING,
         },
       }),
